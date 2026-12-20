@@ -1,12 +1,14 @@
 [Unit]
 Description=egg, exactly. Raspberry Pi Kitchen Egg Timer
-After=multi-user.target
+After=local-fs.target
 
 [Service]
 Type=simple
-User=pi
+DynamicUser=yes
 SupplementaryGroups=gpio i2c
-WorkingDirectory=/opt/egg-timer-hardware
+RuntimeDirectory=egg-timer-hardware
+WorkingDirectory=/run/egg-timer-hardware
+Environment=LG_WD=/run/egg-timer-hardware
 Environment=EGG_TIMER_DISPLAY=none
 Environment=EGG_TIMER_PRESET=soft
 EnvironmentFile=-/etc/default/egg-timer-hardware
