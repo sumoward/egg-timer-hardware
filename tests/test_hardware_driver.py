@@ -55,14 +55,21 @@ class FakeLED:
 
 
 class FakeTonalBuzzer:
-    def __init__(self, pin: int) -> None:
+    def __init__(self, pin: int, *, octaves: int = 1) -> None:
         self.pin = pin
+        self.octaves = octaves
+        # Mirror gpiozero.TonalBuzzer default mid_tone=A4 (440 Hz) bounds
+        self.min_freq = 440.0 / (2**octaves)
+        self.max_freq = 440.0 * (2**octaves)
         self.played: list[float] = []
         self.stopped = 0
         self.closed = False
 
     def play(self, tone: float) -> None:
-        self.played.append(float(tone))
+        freq = float(tone)
+        if not (self.min_freq <= freq <= self.max_freq):
+            raise ValueError(f"tone {freq} outside [{self.min_freq}, {self.max_freq}]")
+        self.played.append(freq)
 
     def stop(self) -> None:
         self.stopped += 1

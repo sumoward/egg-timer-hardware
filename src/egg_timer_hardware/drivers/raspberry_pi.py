@@ -185,7 +185,7 @@ class RaspberryPiBackend:
             led_id: gpiozero.LED(pin) for led_id, pin in self._pins.led_pins().items()
         }
 
-        self._buzzer: Any = gpiozero.TonalBuzzer(self._pins.buzzer)
+        self._buzzer: Any = gpiozero.TonalBuzzer(self._pins.buzzer, octaves=2)
         self._buzzer_pattern = BuzzerPattern.SILENT
         self._buzzer_stop = threading.Event()
         self._buzzer_wakeup = threading.Event()
@@ -276,10 +276,13 @@ class RaspberryPiBackend:
             for freq, duration in tones:
                 if self._buzzer_stop.is_set() or self._buzzer_pattern != pattern:
                     break
-                if freq > 0.0:
-                    self._buzzer.play(freq)
-                else:
-                    self._buzzer.stop()
+                try:
+                    if freq > 0.0:
+                        self._buzzer.play(freq)
+                    else:
+                        self._buzzer.stop()
+                except Exception:  # pragma: no cover - defensive against hardware quirks
+                    logger.warning("Ignoring buzzer playback error for %s Hz", freq, exc_info=True)
                 self._buzzer_stop.wait(timeout=duration)
 
             if self._buzzer_pattern == BuzzerPattern.SILENT:
