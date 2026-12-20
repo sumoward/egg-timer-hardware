@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egg-timer-hardware"
+version = "0.1.0"
+description = "egg, exactly. — Raspberry Pi GPIO kitchen egg timer with zero-hardware terminal simulator"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Brian Ward" }]
+keywords = ["raspberry-pi", "gpio", "egg-timer", "hardware", "oled", "simulator"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Home Automation",
+    "Topic :: System :: Hardware",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pi = ["gpiozero>=2.0", "lgpio>=0.2"]
+oled = ["luma.oled>=3.13", "Pillow>=10.0"]
+lcd = ["RPLCD>=1.3", "smbus2>=0.4"]
+hardware = ["gpiozero>=2.0", "lgpio>=0.2", "luma.oled>=3.13", "Pillow>=10.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+egg-timer-hw = "egg_timer_hardware.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sumoward/egg-timer-hardware"
+Repository = "https://github.com/sumoward/egg-timer-hardware"
+Issues = "https://github.com/sumoward/egg-timer-hardware/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
