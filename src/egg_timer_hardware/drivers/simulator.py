@@ -393,6 +393,10 @@ def read_key_nonblocking(timeout: float = 0.1) -> str | None:
         while time.monotonic() < deadline:
             if msvcrt.kbhit():
                 ch = msvcrt.getwch()
+                if ch in ("\x00", "\xe0"):
+                    # Discard trailing scan code for function/navigation keys
+                    msvcrt.getwch()
+                    return None
                 return ch
             time.sleep(0.01)
         return None
@@ -403,7 +407,9 @@ def read_key_nonblocking(timeout: float = 0.1) -> str | None:
         time.sleep(timeout)
         return None
 
-    ready, _, _ = select.select([sys.stdin], [], [], timeout)
+    fd = sys.stdin.fileno()
+    ready, _, _ = select.select([fd], [], [], timeout)
     if ready:
-        return sys.stdin.read(1)
+        raw = os.read(fd, 1)
+        return raw.decode("utf-8", errors="ignore") or None
     return None
