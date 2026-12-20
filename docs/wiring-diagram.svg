@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">egg, exactly. Raspberry Pi Wiring Diagram</title>
+  <desc id="desc">Schematic showing Raspberry Pi GPIO connections to four tactile buttons, three status LEDs with 330 ohm resistors, a passive piezo buzzer on GPIO 18, and an optional SSD1306 I2C OLED display on GPIO 2 and GPIO 3.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .panel { fill: #1e293b; stroke: #475569; stroke-width: 2; rx: 10; }
+      .pi { fill: #14532d; stroke: #22c55e; stroke-width: 2.5; rx: 12; }
+      .title { fill: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 22px; font-weight: 700; }
+      .subtitle { fill: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+      .label { fill: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; }
+      .small { fill: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+      .pin { fill: #facc15; stroke: #0f172a; stroke-width: 1.5; }
+      .wire-btn { stroke: #38bdf8; stroke-width: 2.5; fill: none; }
+      .wire-led-a { stroke: #f59e0b; stroke-width: 2.5; fill: none; }
+      .wire-led-b { stroke: #3b82f6; stroke-width: 2.5; fill: none; }
+      .wire-led-g { stroke: #22c55e; stroke-width: 2.5; fill: none; }
+      .wire-buz { stroke: #f43f5e; stroke-width: 2.5; fill: none; }
+      .wire-i2c { stroke: #a855f7; stroke-width: 2.5; fill: none; }
+      .wire-pwr { stroke: #ef4444; stroke-width: 2.5; fill: none; }
+      .wire-gnd { stroke: #64748b; stroke-width: 2.5; fill: none; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="620" />
+  <text class="title" x="32" y="42">egg, exactly. — Raspberry Pi GPIO Wiring Diagram</text>
+  <text class="subtitle" x="32" y="64">BCM numbering • 3.3 V logic • Active-low tactile buttons (internal pull-up) • Optional I2C1 OLED</text>
+
+  <!-- Raspberry Pi Board -->
+  <rect class="pi" x="340" y="100" width="280" height="470" />
+  <text class="title" x="372" y="136" font-size="18">Raspberry Pi</text>
+  <text class="small" x="372" y="156">40-Pin GPIO Header (BCM)</text>
+
+  <!-- Left header pins -->
+  <circle class="pin" cx="364" cy="195" r="6" /><text class="small" x="378" y="199">Pin 1  3.3V</text>
+  <circle class="pin" cx="364" cy="225" r="6" /><text class="small" x="378" y="229">Pin 3  GPIO 2 (SDA)</text>
+  <circle class="pin" cx="364" cy="255" r="6" /><text class="small" x="378" y="259">Pin 5  GPIO 3 (SCL)</text>
+  <circle class="pin" cx="364" cy="305" r="6" /><text class="small" x="378" y="309">Pin 11 GPIO 17</text>
+  <circle class="pin" cx="364" cy="345" r="6" /><text class="small" x="378" y="349">Pin 13 GPIO 27</text>
+  <circle class="pin" cx="364" cy="385" r="6" /><text class="small" x="378" y="389">Pin 15 GPIO 22</text>
+  <circle class="pin" cx="364" cy="425" r="6" /><text class="small" x="378" y="429">Pin 16 GPIO 23</text>
+  <circle class="pin" cx="364" cy="525" r="6" /><text class="small" x="378" y="529">Pin 6/9/14 GND</text>
+
+  <!-- Right header pins -->
+  <circle class="pin" cx="596" cy="215" r="6" /><text class="small" x="492" y="219">GPIO 18 Pin 12</text>
+  <circle class="pin" cx="596" cy="325" r="6" /><text class="small" x="500" y="329">GPIO 5  Pin 29</text>
+  <circle class="pin" cx="596" cy="385" r="6" /><text class="small" x="500" y="389">GPIO 6  Pin 31</text>
+  <circle class="pin" cx="596" cy="445" r="6" /><text class="small" x="492" y="449">GPIO 13 Pin 33</text>
+  <circle class="pin" cx="596" cy="525" r="6" /><text class="small" x="518" y="529">GND Pin 34</text>
+
+  <!-- Left Top: Optional SSD1306 OLED -->
+  <rect class="panel" x="32" y="160" width="240" height="120" />
+  <text class="label" x="48" y="186">SSD1306 OLED (Optional)</text>
+  <text class="small" x="48" y="206">128x64 I2C • Addr 0x3C</text>
+  <text class="small" x="48" y="230">VCC  SDA  SCL  GND</text>
+  <path class="wire-pwr" d="M 358 195 L 272 195" />
+  <path class="wire-i2c" d="M 358 225 L 272 225" />
+  <path class="wire-i2c" d="M 358 255 L 272 255" />
+
+  <!-- Left Bottom: 4 Tactile Buttons -->
+  <rect class="panel" x="32" y="295" width="240" height="185" />
+  <text class="label" x="48" y="320">Tactile Buttons (NO)</text>
+  <text class="small" x="48" y="346">Preset (Soft/Med/Hard)</text>
+  <text class="small" x="48" y="386">Start / Pause</text>
+  <text class="small" x="48" y="426">Ice Bath (2:00)</text>
+  <text class="small" x="48" y="460">Reset</text>
+  <path class="wire-btn" d="M 358 305 L 300 305 L 300 342 L 272 342" />
+  <path class="wire-btn" d="M 358 345 L 310 345 L 310 382 L 272 382" />
+  <path class="wire-btn" d="M 358 385 L 310 385 L 310 422 L 272 422" />
+  <path class="wire-btn" d="M 358 425 L 300 425 L 300 456 L 272 456" />
+  <path class="wire-gnd" d="M 358 525 L 152 525 L 152 480" />
+  <text class="small" x="164" y="518">Common GND</text>
+
+  <!-- Right Top: Passive Piezo Buzzer -->
+  <rect class="panel" x="688" y="165" width="240" height="105" />
+  <text class="label" x="704" y="192">Passive Piezo Buzzer</text>
+  <text class="small" x="704" y="214">Hardware PWM0 (GPIO 18)</text>
+  <text class="small" x="704" y="236">Alarm: 880/1046 Hz</text>
+  <text class="small" x="704" y="254">Chime: C5-E5-G5 triad</text>
+  <path class="wire-buz" d="M 602 215 L 688 215" />
+
+  <!-- Right Bottom: 3 Status LEDs -->
+  <rect class="panel" x="688" y="295" width="240" height="185" />
+  <text class="label" x="704" y="320">Status LEDs (+ 330 Ω)</text>
+
+  <circle cx="714" cy="348" r="8" fill="#f59e0b" />
+  <text class="small" x="732" y="352">Amber — Cooking</text>
+  <path class="wire-led-a" d="M 602 325 L 650 325 L 650 348 L 688 348" />
+
+  <circle cx="714" cy="396" r="8" fill="#3b82f6" />
+  <text class="small" x="732" y="400">Blue — Ice Bath</text>
+  <path class="wire-led-b" d="M 602 385 L 650 385 L 650 396 L 688 396" />
+
+  <circle cx="714" cy="445" r="8" fill="#22c55e" />
+  <text class="small" x="732" y="449">Green — Done</text>
+  <path class="wire-led-g" d="M 602 445 L 688 445" />
+
+  <path class="wire-gnd" d="M 602 525 L 808 525 L 808 480" />
+  <path class="wire-gnd" d="M 808 525 L 942 525 L 942 218 L 928 218" />
+  <text class="small" x="698" y="518">Common GND Rail</text>
+</svg>

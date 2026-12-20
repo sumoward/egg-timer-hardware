@@ -1,0 +1,26 @@
+[Unit]
+Description=egg, exactly. Raspberry Pi Kitchen Egg Timer
+After=multi-user.target
+
+[Service]
+Type=simple
+User=pi
+SupplementaryGroups=gpio i2c
+WorkingDirectory=/opt/egg-timer-hardware
+Environment=EGG_TIMER_DISPLAY=none
+Environment=EGG_TIMER_PRESET=soft
+EnvironmentFile=-/etc/default/egg-timer-hardware
+ExecStart=/opt/egg-timer-hardware/.venv/bin/egg-timer-hw --mode pi --display ${EGG_TIMER_DISPLAY} --preset ${EGG_TIMER_PRESET}
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+# Basic hardening while preserving GPIO/I2C access
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target
