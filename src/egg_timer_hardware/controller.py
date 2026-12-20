@@ -83,10 +83,12 @@ class EggTimerController:
     ) -> None:
         """Run the main event loop until interrupted or stop_event is set."""
         stop = stop_event if stop_event is not None else threading.Event()
+        sigterm_received = False
         previous_sigterm = None
 
         def _handle_sigterm(_signum: int, _frame: FrameType | None) -> None:
-            stop.set()
+            nonlocal sigterm_received
+            sigterm_received = True
 
         if threading.current_thread() is threading.main_thread():
             previous_sigterm = signal.getsignal(signal.SIGTERM)
@@ -94,7 +96,7 @@ class EggTimerController:
 
         try:
             self.step(force_render=True)
-            while not stop.is_set():
+            while not stop.is_set() and not sigterm_received:
                 self.step()
                 stop.wait(tick_interval)
         except KeyboardInterrupt:
