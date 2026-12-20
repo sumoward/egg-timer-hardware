@@ -394,8 +394,10 @@ def read_key_nonblocking(timeout: float = 0.1) -> str | None:
             if msvcrt.kbhit():
                 ch = msvcrt.getwch()
                 if ch in ("\x00", "\xe0"):
-                    # Discard trailing scan code for function/navigation keys
-                    msvcrt.getwch()
+                    # Only consume a trailing scan code if one is already buffered
+                    # so a literal 'à' (U+00E0) does not block waiting for a second key.
+                    if msvcrt.kbhit():
+                        msvcrt.getwch()
                     return None
                 return ch
             time.sleep(0.01)
@@ -411,5 +413,14 @@ def read_key_nonblocking(timeout: float = 0.1) -> str | None:
     ready, _, _ = select.select([fd], [], [], timeout)
     if ready:
         raw = os.read(fd, 1)
+        if raw == b"\x1b":
+            # Drain ANSI/xterm escape sequences (e.g. F1=\x1bOP, F3=\x1bOR) so their
+            # trailing letters are not misread as single-key simulator commands.
+            for _ in range(16):
+                more, _, _ = select.select([fd], [], [], 0.005)
+                if not more:
+                    break
+                os.read(fd, 1)
+            return None
         return raw.decode("utf-8", errors="ignore") or None
     return None
