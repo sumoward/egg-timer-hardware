@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "egg-timer-hardware"
-version = "0.1.0"
+version = "0.1.1"
 description = "egg, exactly. — Raspberry Pi GPIO kitchen egg timer with zero-hardware terminal simulator"
 readme = "README.md"
 license = "MIT"
