@@ -2,7 +2,7 @@
 
 A Python 3.11+ Raspberry Pi GPIO kitchen egg timer with tactile buttons, status LEDs, a passive piezo buzzer, an optional I2C OLED or 16x2 LCD display, and a zero-hardware desktop/terminal simulator.
 
-![egg, exactly. Raspberry Pi hardware simulator in ready state](docs/hardware-ready.png)
+![egg, exactly. Raspberry Pi hardware simulator in ready state](https://raw.githubusercontent.com/sumoward/egg-timer-hardware/master/docs/hardware-ready.png)
 
 ## Egg Timing Presets
 
